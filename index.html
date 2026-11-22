@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Block 2</title>
+<title>Block 3</title>
 <style>
 :root{
   --bg:#0d0d0f;--bg2:#17171a;--bg3:#202024;--bg4:#2a2a2f;
@@ -117,9 +117,9 @@ body{padding:0 0 120px}
 <div class="hdr">
   <div class="hdr-row">
     <div>
-      <div class="title">Block 2</div>
+      <div class="title">Block 3</div>
       <div class="sub">Mass phase · small surplus · 4 weeks + deload</div>
-      <div class="pill" id="pill">90kg · building</div>
+      <div class="pill" id="pill">Fresh start · building</div>
     </div>
     <div class="hdr-r">
       <div class="hr-lbl">Sets/week</div>
@@ -167,19 +167,18 @@ const SCHED=[
 document.getElementById('sched').innerHTML=SCHED.map(s=>
   `<div class="sday" style="background:${s.bg}"><div class="sdd" style="color:${s.tc}">${s.d}</div><div class="sdn" style="color:${s.tc}">${s.n}</div><div class="sds" style="color:${s.tc}">${s.s}</div></div>`).join('');
 
-// Block 2 — 4 weeks. Loads carry forward from Block 1 weeks 5-6.
-const SQH=[200,205,207.5,210];
-const SQV=[172.5,175,177.5,180];
-const BPH=[150,152.5,155,157.5];
+// Block 3 — 4 weeks. Fresh start on squat and bench, pull carries forward.
+const SQH=[190,197.5,205,210];
+const SQV=[165,170,175,180];
+const BPH=[140,142.5,145,147.5];
 const BPV=[125,127.5,130,132.5];
-const DLH=[215,220,225,230];
-const DLT=[182.5,185,187.5,190];
+const DLH=[220,225,230,235];
+const DLT=[187.5,190,192.5,195];
 const MRPE=[7.5,8,8,8.5];
 const ASETS=[4,4,4,4];
 const SETCOUNT=[18,18,18,18];
 
 const WEEKS=[
-  {lbl:'Deload',n:'Now',t:'dl',sub:'This week',cur:1},
   {lbl:'Week',n:'1',t:'w',i:0},
   {lbl:'Week',n:'2',t:'w',i:1},
   {lbl:'Week',n:'3',t:'w',i:2},
@@ -209,7 +208,7 @@ function sess(w,d){
       {n:'Ab wheel',t:'a',s:2,rp:'12–15',l:'BW',rpe:7,note:'Anti-extension.'}
     ],
     [
-      {n:'Competition bench',t:'c',s:4,rp:5,l:BPH[w]+'kg',rpe:r,note:'Wide foot stance, drive out not down. If the erectors feel at all tight from Monday, flatten the arch off — do not push through it.'},
+      {n:'Competition bench',t:'c',s:4,rp:5,l:BPH[w]+'kg',rpe:r,note:'Strict reps only — 2s pause, no bum lift, controlled descent. End the set at the first rep that degrades, not the first you fail. Wide foot stance, drive out not down. Film from the side.'},
       {n:'Overhead press (barbell)',t:'v',s:a,rp:'6–8',l:'RPE 8',rpe:8,note:'Primary presser. Strict, no leg drive. Progress the load when 8 reps get easy.'},
       {n:'Chest-supported DB row',t:'a',s:a,rp:'10–12',l:'RPE 8',rpe:8,note:'Elbows 45°, pause at the top.'},
       {n:'Cable fly',t:'b',s:a,rp:'12–15',l:'RPE 9',rpe:9,note:'Deep stretch at the bottom. This is the chest hypertrophy work — comp bench never loads the stretched position.'},
@@ -235,7 +234,7 @@ function sess(w,d){
       {n:'Standing calf raise',t:'b',s:3,rp:'12–15',l:'RPE 9',rpe:9,note:'Full stretch, 1s pause at top.'}
     ],
     [
-      {n:'Competition bench — volume',t:'v',s:4,rp:8,l:BPV[w]+'kg',rpe:7,note:'Wide stance every rep. RPE 7 ceiling. Flatten the arch if the lower back is tight from Thursday.'},
+      {n:'Competition bench — volume',t:'v',s:4,rp:8,l:BPV[w]+'kg',rpe:7,note:'The main drilling set of the week — 32 strict reps. 2s pause every rep, full setup every rep. RPE 7 ceiling. Flatten the arch if the lower back is tight from Thursday.'},
       {n:'Deadlift — technique',t:'v',s:5,rp:3,l:DLT[w]+'kg',rpe:6,note:'RPE 6 CEILING — do not let this creep. Dead stop, full reset. Groove work, not a second heavy day.'},
       {n:'Incline DB press',t:'a',s:a,rp:'10–12',l:'RPE 8–9',rpe:8.5,note:'Upper chest. Dumbbells low, full range.'},
       {n:'Pec deck / DB fly',t:'b',s:a,rp:'12–15',l:'RPE 9',rpe:9,note:'Second chest stretch session. Slow eccentric, pause at stretch.'},
@@ -249,35 +248,31 @@ function sess(w,d){
 }
 
 const WNOTES=[
-  'Week 1 — picking up where Block 1 left off, not resetting. The deload cleared the fatigue; the loads carry forward. Accessories stay at 4 sets all block — 18 sets per muscle group is where you went flat last time, so we ramp to it and hold rather than pushing past.',
-  'Week 2 — top of Block 1\'s old progression. Squat 205 and a 220 pull should feel solid now you are fed and recovered.',
-  'Week 3 — new territory. Beyond anything run in Block 1. Watch bar speed on the main lifts; that is the signal that matters.',
+  'Week 1 — fresh start at 190 / 140 / 220. Bench opens light on purpose: strict form is the constraint, not load. Accessories stay at 4 sets all block — 18 sets per muscle group is where you went flat before, so we hold there rather than pushing past it.',
+  'Week 2 — 197.5 squat and a 225 pull. Bench creeps to 142.5, still well inside strict form.',
+  'Week 3 — squat 205, pull 230. Bench 145. Watch bar speed on squat and deadlift; that is the signal that matters.',
   'Week 4 — last hard week. Deload follows regardless of how you feel. If you sail through this, the next block runs longer. If fatigue bites here again, four weeks is genuinely your number and we plan around it.'
 ];
 
 const NOTES=[
-  {t:'What we learned in Block 1',ic:'1',bg:'#0c1e3a',tc:'#8bbfff',items:[
-    '<strong>~18 sets per muscle group is the ceiling.</strong> Accessory energy dropped off at week 4 running 4 sets per exercise. Block 2 ramps to that number and holds rather than pushing to 5.',
-    '<strong>Four hard weeks before fatigue shows.</strong> Same in a deficit (weeks 4–5 of Phase 1) and in a surplus. Two independent readings pointing at the same place.',
-    '<strong>The erector cramp was sequencing, not volume.</strong> Heavy squats Monday leave the erectors fatigued; the bench arch then holds them contracted under load Tuesday. Not treated as a volume signal.',
-    '<strong>Knees stayed clean through Block 1 and normalised during the deload.</strong> No leg press, no pause squats. Keep it that way. Leg extensions replace hack squats — take them controlled rather than slamming terminal extension.',
-    '<strong>Block 2 is 4 weeks with a planned deload after,</strong> rather than ramping until something gives. If week 4 feels easy, the next block goes to 5 or 6.'
-  ]},
-  {t:'This week — deload',ic:'0',bg:'#291c03',tc:'#fbbf24',items:[
-    '<strong>Three days: Mon, Wed, Fri.</strong> Squat 160kg 3×4 · Bench 122.5kg 3×4 · Deadlift 175kg 2×4. All RPE 5–6.',
-    '<strong>Accessories: 2 sets each, one per pattern.</strong> Mon leg extension + leg curl. Wed chest-supported row + incline DB press. Fri lat pulldown + back extension.',
-    '<strong>Cut entirely:</strong> all curls, laterals, flies, rear delts, calves, skullcrushers, pushdowns, overhead press. That is where the fatigue sits and you lose nothing in a week.',
-    '<strong>Keep eating in the surplus.</strong> Do not drop calories because volume is down — the surplus is doing the recovery work.'
+  {t:'What we know so far',ic:'1',bg:'#0c1e3a',tc:'#8bbfff',items:[
+    '<strong>~18 sets per muscle group is the ceiling.</strong> Accessory energy dropped off at week 4 running 4 sets per exercise. This block holds at that number rather than pushing to 5.',
+    '<strong>Four hard weeks before fatigue shows.</strong> Same in a deficit (weeks 4–5 of Phase 1) and in a surplus (Block 2). Two independent readings pointing at the same place, which is why the deload is planned rather than waited for.',
+    '<strong>The erector cramp was sequencing, not volume.</strong> Heavy squats Monday leave the erectors fatigued; the bench arch then holds them contracted under load Tuesday. If it happens again, that is when we move a day.',
+    '<strong>Knees stay clean without leg press or pause squats.</strong> Keep it that way. Leg extensions are the quad isolation — controlled, not slamming terminal extension.',
+    '<strong>Bench is load-capped by strict form, not by strength.</strong> 170×5 is available with sloppy technique; form degrades past 150, so the whole block stays under it at 140 → 147.5. Every rep of every week is unambiguously strict. Do not creep this up — the ceiling moves when the pattern is automatic, not before.',
+    '<strong>The volume day is the real drilling tool.</strong> 4×8 on Saturday is 32 strict reps against 20 on Tuesday, at a load with no chance of degradation. Tuesday is the test of whether it is transferring.',
+    '<strong>Squat gets the longest runway this block.</strong> 190 → 210, bigger weekly jumps early and a smaller one into week 4.'
   ]},
   {t:'Deload signals',ic:'2',bg:'#291c03',tc:'#fbbf24',items:[
     '<strong>Bar speed on the main lifts.</strong> Most reliable signal. Same load moving slower than last week at the same RPE means fatigue is winning.',
-    '<strong>Accessory energy dropping.</strong> This is what caught you in Block 1 — the main lifts still felt fine while the accessories went flat. Worth watching specifically.',
+    '<strong>Accessory energy dropping.</strong> This is what caught you in Block 2 — the main lifts still felt fine while the accessories went flat. Worth watching specifically.',
     '<strong>Knee ache returning.</strong> You know what that means now. Do not train through it twice.',
     '<strong>Sleep quality dropping or waking unrefreshed.</strong> Usually shows before performance does.',
     '<strong>Two bad sessions is noise. Four is a pattern.</strong>'
   ]},
   {t:'Nutrition',ic:'3',bg:'#0f2210',tc:'#7ed081',items:[
-    '<strong>Surplus of roughly 250–300.</strong> Around 3,400–3,500 at 90kg with this training load.',
+    '<strong>Surplus of roughly 250–300.</strong> Around 3,400–3,500 at 90kg with this training load — adjust up if you are heavier now.',
     '<strong>Carbs 450–480g.</strong> About 5.2g/kg. Protein 190g, fat 90g (do not go below 1g/kg fat to fit more carbs in).',
     '<strong>Target 0.25kg a week.</strong> Roughly 1kg a month. Faster than that as an advanced natural is mostly fat.',
     '<strong>Pre-training carbs low fibre, low fat.</strong> White rice, white potato, bagel. Save oats and wholegrain for morning and evening.',
@@ -299,15 +294,15 @@ const NOTES=[
   ]},
   {t:'After Block 2',ic:'→',bg:'#202024',tc:'#8888a0',items:[
     '<strong>Deload after week 4,</strong> same structure as this week.',
-    '<strong>Then Block 3,</strong> loads carrying forward again. Length depends on how week 4 goes — 5 or 6 weeks if it felt comfortable, 4 again if fatigue bit.',
-    '<strong>Mass phase runs to roughly 93kg</strong> at about 1kg a month. Expect 91kg by the end of this block.',
+    '<strong>Then Block 4,</strong> loads carrying forward from week 4. Length depends on how week 4 goes — 5 or 6 weeks if it felt comfortable, 4 again if fatigue bit.',
+    '<strong>Mass phase runs to roughly 93kg</strong> at about 1kg a month.',
     '<strong>Test when it is worth testing.</strong> Fed, fresh, after a genuine peaking block — not at the end of a hard block and not after a cut.'
   ]}
 ];
 
-let selW=1,selD=0,view=0;
-try{const s=JSON.parse(localStorage.getItem('b2_v1'));if(s){if(s.w>=0&&s.w<6)selW=s.w;if(s.d>=0&&s.d<5)selD=s.d;if(s.v>=0&&s.v<2)view=s.v}}catch(e){}
-function save(){try{localStorage.setItem('b2_v1',JSON.stringify({w:selW,d:selD,v:view}))}catch(e){}}
+let selW=0,selD=0,view=0;
+try{const s=JSON.parse(localStorage.getItem('b3_v1'));if(s){if(s.w>=0&&s.w<5)selW=s.w;if(s.d>=0&&s.d<5)selD=s.d;if(s.v>=0&&s.v<2)view=s.v}}catch(e){}
+function save(){try{localStorage.setItem('b3_v1',JSON.stringify({w:selW,d:selD,v:view}))}catch(e){}}
 
 function setView(v){
   view=v;save();
@@ -332,14 +327,14 @@ function renderWeeks(){
 
 function deloadHTML(planned){
   return `<div class="dlcard">
-    <div class="dltitle">${planned?'Planned deload — after week 4':'Deload week'}</div>
-    <div class="dlsub">${planned?'Same structure as the one you are doing now. Loads scaled to wherever week 4 finished — roughly 65% of the week 4 top sets.':'Three days. Everything should feel easy. You are offloading volume fatigue, not recovering from a deficit — this is lighter touch than the last one.'}</div>
+    <div class="dltitle">Planned deload — after week 4</div>
+    <div class="dlsub">Three days, roughly 65% of the week 4 top sets. Everything should feel easy. You are offloading volume fatigue, not recovering from a deficit — light touch.</div>
     <table class="dltbl">
       <thead><tr><th>Day</th><th>Lift</th><th>Load</th><th>Sets</th></tr></thead>
       <tbody>
-        <tr><td>Mon</td><td>Squat</td><td class="ld">${planned?'~137.5kg':'160kg'}</td><td>3 × 4</td></tr>
-        <tr><td>Wed</td><td>Bench</td><td class="ld">${planned?'~102.5kg':'122.5kg'}</td><td>3 × 4</td></tr>
-        <tr><td>Fri</td><td>Deadlift</td><td class="ld">${planned?'~150kg':'175kg'}</td><td>2 × 4</td></tr>
+        <tr><td>Mon</td><td>Squat</td><td class="ld">140kg</td><td>3 × 4</td></tr>
+        <tr><td>Wed</td><td>Bench</td><td class="ld">100kg</td><td>3 × 4</td></tr>
+        <tr><td>Fri</td><td>Deadlift</td><td class="ld">180kg</td><td>2 × 4</td></tr>
       </tbody>
     </table>
     <ul class="dllist">
@@ -347,7 +342,7 @@ function deloadHTML(planned){
       <li><strong>Accessories: 2 sets each, one per movement pattern.</strong> Mon leg extension + leg curl · Wed chest-supported row + incline DB press · Fri lat pulldown + back extension.</li>
       <li><strong>Cut entirely:</strong> curls, laterals, flies, rear delts, calves, skullcrushers, pushdowns, overhead press.</li>
       <li><strong>Keep eating in the surplus.</strong> Calories stay where they are — the surplus is doing the recovery work.</li>
-      ${planned?'<li><strong>Then Block 3.</strong> Loads carry forward again. Length depends on how week 4 felt.</li>':'<li><strong>Then Block 2 week 1.</strong> Straight back in at 200kg squat — no need to rebuild.</li>'}
+      <li><strong>Then Block 4.</strong> Loads carry forward from week 4. Length depends on how week 4 felt — 5 or 6 weeks if it was comfortable, 4 again if fatigue bit.</li>
     </ul>
   </div>`;
 }
