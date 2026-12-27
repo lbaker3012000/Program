@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Block 3</title>
+<title>Block 4</title>
 <style>
 :root{
   --bg:#0d0d0f;--bg2:#17171a;--bg3:#202024;--bg4:#2a2a2f;
@@ -111,20 +111,21 @@ body{padding:0 0 120px}
 .dllist li:last-child{border-bottom:none}
 .dllist strong{color:var(--text);font-weight:700}
 </style>
+
 </head>
 <body>
 
 <div class="hdr">
   <div class="hdr-row">
     <div>
-      <div class="title">Block 3</div>
-      <div class="sub">Mass phase · small surplus · 4 weeks + deload</div>
-      <div class="pill" id="pill">Fresh start · building</div>
+      <div class="title">Block 4</div>
+      <div class="sub">Top single + backoffs · 4 weeks + deload</div>
+      <div class="pill" id="pill">Acclimatisation</div>
     </div>
     <div class="hdr-r">
-      <div class="hr-lbl">Sets/week</div>
-      <div class="hr-val" id="setcount">18</div>
-      <div class="hr-sub">per muscle group</div>
+      <div class="hr-lbl">Backoffs</div>
+      <div class="hr-val">80<span style="font-size:13px;color:var(--text2)">%</span></div>
+      <div class="hr-sub">of the single</div>
     </div>
   </div>
 </div>
@@ -136,15 +137,27 @@ body{padding:0 0 120px}
 
 <div id="view0">
 <div class="tmgrid">
-  <div class="tmc"><div class="tml">Squat TM</div><div class="tmv">245<span class="tmu">kg</span></div></div>
-  <div class="tmc"><div class="tml">Bench TM</div><div class="tmv">185<span class="tmu">kg</span></div></div>
-  <div class="tmc"><div class="tml">Deadlift TM</div><div class="tmv">270<span class="tmu">kg</span></div></div>
+  <div class="tmc">
+    <div class="tml">Squat</div>
+    <div class="tmv">220<span class="tmu">→235</span></div>
+    <div class="tmd"><div class="tmsl">Backoff</div><div class="tmsv">175<span class="tmu">→187.5</span></div></div>
+  </div>
+  <div class="tmc">
+    <div class="tml">Bench</div>
+    <div class="tmv">170<span class="tmu">→177.5</span></div>
+    <div class="tmd"><div class="tmsl">Backoff</div><div class="tmsv">135<span class="tmu">→142.5</span></div></div>
+  </div>
+  <div class="tmc">
+    <div class="tml">Deadlift</div>
+    <div class="tmv">230<span class="tmu">→245</span></div>
+    <div class="tmd"><div class="tmsl">Backoff</div><div class="tmsv">185<span class="tmu">→195</span></div></div>
+  </div>
 </div>
 
-<div class="slbl">Weekly schedule</div>
+<div class="sec-lbl">Weekly schedule</div>
 <div class="sched" id="sched"></div>
 
-<div class="slbl">Week</div>
+<div class="sec-lbl">Week</div>
 <div class="wwrap"><div class="wscroll" id="weeks"></div></div>
 
 <div class="sarea" id="main"></div>
@@ -153,156 +166,146 @@ body{padding:0 0 120px}
 <div id="view1" style="display:none">
 <div class="sarea" style="padding-top:16px" id="notes"></div>
 </div>
-
 <script>
 const SCHED=[
-  {d:'Mon',n:'Day 1',s:'Squat hvy',bg:'#0c1e3a',tc:'#8bbfff'},
-  {d:'Tue',n:'Day 2',s:'Bench hvy',bg:'#0f2210',tc:'#7ed081'},
+  {d:'Mon',n:'Day 1',s:'Squat',bg:'#0c1e3a',tc:'#8bbfff'},
+  {d:'Tue',n:'Day 2',s:'Bench',bg:'#0f2210',tc:'#7ed081'},
   {d:'Wed',n:'Rest',s:'Recovery',bg:'#17171a',tc:'#4a4a58'},
   {d:'Thu',n:'Day 3',s:'Deadlift',bg:'#291c03',tc:'#fbbf24'},
-  {d:'Fri',n:'Day 4',s:'Squat vol',bg:'#220d1a',tc:'#f0a0c8'},
-  {d:'Sat',n:'Day 5',s:'Bench vol',bg:'#1a1a1e',tc:'#7878a0'},
+  {d:'Fri',n:'Day 4',s:'Sq volume',bg:'#220d1a',tc:'#f0a0c8'},
+  {d:'Sat',n:'Day 5',s:'Bp volume',bg:'#1a1a1e',tc:'#7878a0'},
   {d:'Sun',n:'Rest',s:'Recovery',bg:'#17171a',tc:'#4a4a58'}
 ];
 document.getElementById('sched').innerHTML=SCHED.map(s=>
   `<div class="sday" style="background:${s.bg}"><div class="sdd" style="color:${s.tc}">${s.d}</div><div class="sdn" style="color:${s.tc}">${s.n}</div><div class="sds" style="color:${s.tc}">${s.s}</div></div>`).join('');
 
-// Block 3 — 4 weeks. Fresh start on squat and bench, pull carries forward.
-const SQH=[190,197.5,205,210];
-const SQV=[165,170,175,180];
-const BPH=[140,142.5,145,147.5];
-const BPV=[125,127.5,130,132.5];
-const DLH=[220,225,230,235];
-const DLT=[187.5,190,192.5,195];
-const MRPE=[7.5,8,8,8.5];
-const ASETS=[4,4,4,4];
-const SETCOUNT=[18,18,18,18];
+const SQS=[220,225,230,235];
+const SQB=[175,180,185,187.5];
+const SQV=[165,167.5,170,172.5];
+const BPS=[170,172.5,175,177.5];
+const BPB=[135,137.5,140,142.5];
+const BPV=[140,140,142.5,142.5];
+const DLS=[230,235,240,245];
+const DLB=[185,187.5,192.5,195];
+const DLT=[160,165,167.5,170];
+const RPE=[7,7.5,8,8.5];
 
-const WEEKS=[
-  {lbl:'Week',n:'1',t:'w',i:0},
-  {lbl:'Week',n:'2',t:'w',i:1},
-  {lbl:'Week',n:'3',t:'w',i:2},
-  {lbl:'Week',n:'4',t:'w',i:3},
-  {lbl:'Deload',n:'End',t:'dl2',sub:'Planned'}
-];
+const WEEKS=[{t:'w',i:0},{t:'w',i:1},{t:'w',i:2},{t:'w',i:3},{t:'dl'}];
 
 const DAYS=[
-  {n:'Day 1',name:'Squat heavy · quads · arms',ic:'S1',bg:'#0c1e3a',tc:'#8bbfff'},
-  {n:'Day 2',name:'Bench heavy · overhead · delts',ic:'B1',bg:'#0f2210',tc:'#7ed081'},
-  {n:'Day 3',name:'Deadlift heavy · posterior · back',ic:'D1',bg:'#291c03',tc:'#fbbf24'},
-  {n:'Day 4',name:'Squat volume · hacks · arms',ic:'S2',bg:'#220d1a',tc:'#f0a0c8'},
-  {n:'Day 5',name:'Bench volume · DL technique',ic:'B2',bg:'#1a1a1e',tc:'#7878a0'}
+  {n:'Day 1',name:'Squat single + backoffs',ic:'S1',bg:'#0c1e3a',tc:'#8bbfff'},
+  {n:'Day 2',name:'Bench single + backoffs',ic:'B1',bg:'#0f2210',tc:'#7ed081'},
+  {n:'Day 3',name:'Deadlift single + backoffs',ic:'D1',bg:'#291c03',tc:'#fbbf24'},
+  {n:'Day 4',name:'Squat volume + legs',ic:'S2',bg:'#220d1a',tc:'#f0a0c8'},
+  {n:'Day 5',name:'Bench volume + light pull',ic:'B2',bg:'#1a1a1e',tc:'#7878a0'}
 ];
 
 function rc(r){if(r>=9)return'rhi';if(r>=8)return'rmd';return'rlo'}
 
 function sess(w,d){
-  const a=ASETS[w],r=MRPE[w];
+  const r=RPE[w];
+  const noRDL=w<2;
   const S=[
     [
-      {n:'Competition squat',t:'c',s:4,rp:5,l:SQH[w]+'kg',rpe:r,note:'3–4 min rest. Load progresses weekly, reps stay fixed. Bar speed crisp on every set.'},
-      {n:'Leg extension',t:'a',s:a,rp:'10–15',l:'RPE 8–9',rpe:8.5,note:'Main quad isolation. Full range, controlled — do not slam into lockout. Hits rectus femoris, which stays short in every squat pattern and gets nothing from the barbell work.'},
-      {n:'Leg curl',t:'a',s:a,rp:'10–12',l:'RPE 8',rpe:8,note:'3s eccentric.'},
-      {n:'EZ-bar curl',t:'b',s:a,rp:'8–10',l:'RPE 8–9',rpe:8.5,note:'Heaviest curl of the week. Strict.'},
-      {n:'Incline DB curl',t:'b',s:a,rp:'10–12',l:'RPE 9',rpe:9,note:'Full stretch at the bottom. Near failure — costs nothing systemically.'},
-      {n:'Ab wheel',t:'a',s:2,rp:'12–15',l:'BW',rpe:7,note:'Anti-extension.'}
+      {n:'Squat — top single',t:'c',s:1,rp:1,l:SQS[w]+'kg',rpe:r,note:'5 min rest before it. One rep, full setup, full intent. If it lands above target RPE, that is your day — skip the backoffs.'},
+      {n:'↳ Backoff sets',t:'s',s:3,rp:4,l:SQB[w]+'kg',rpe:r-1.5,note:'80% of the single. Genuinely light by design — the exposure is already banked. End the set at the first rep that degrades.',bo:1},
+      {n:'Barbell row',t:'a',s:3,rp:'8–10',l:'RPE 7–8',rpe:7.5,note:'Overhand, full scapular retraction.'},
+      {n:'Leg curl',t:'a',s:3,rp:'10–12',l:'RPE 8',rpe:8,note:'3s eccentric.'},
+      {n:'45° back extension',t:'a',s:2,rp:'12–15',l:'BW',rpe:6.5,note:'Light, sub-maximal. Your erectors have only ever been loaded near-max — this is the supporting volume underneath.'},
+      {n:'EZ-bar curl',t:'b',s:3,rp:'8–10',l:'RPE 8–9',rpe:8.5,note:'Heaviest curl of the week. Strict.'},
+      {n:'Lateral raise',t:'b',s:3,rp:'15–20',l:'RPE 9',rpe:9,note:'To failure. Costs nothing systemically.'}
     ],
     [
-      {n:'Competition bench',t:'c',s:4,rp:5,l:BPH[w]+'kg',rpe:r,note:'Strict reps only — 2s pause, no bum lift, controlled descent. End the set at the first rep that degrades, not the first you fail. Wide foot stance, drive out not down. Film from the side.'},
-      {n:'Overhead press (barbell)',t:'v',s:a,rp:'6–8',l:'RPE 8',rpe:8,note:'Primary presser. Strict, no leg drive. Progress the load when 8 reps get easy.'},
-      {n:'Chest-supported DB row',t:'a',s:a,rp:'10–12',l:'RPE 8',rpe:8,note:'Elbows 45°, pause at the top.'},
-      {n:'Cable fly',t:'b',s:a,rp:'12–15',l:'RPE 9',rpe:9,note:'Deep stretch at the bottom. This is the chest hypertrophy work — comp bench never loads the stretched position.'},
-      {n:'Lateral raise',t:'b',s:a,rp:'15–20',l:'RPE 9',rpe:9,note:'Slow, no swing. To failure.'},
+      {n:'Bench — top single',t:'c',s:1,rp:1,l:BPS[w]+'kg',rpe:r,note:'Strict: 2s pause, bum down, controlled descent. One fresh rep with full attention is the format that removes your fault — use it.'},
+      {n:'↳ Backoff sets',t:'s',s:3,rp:4,l:BPB[w]+'kg',rpe:r-1.5,note:'This is where the bum lift lives, not the single. End the set at the first rep that degrades. Film these.',bo:1},
+      {n:'Overhead press',t:'v',s:3,rp:'6–8',l:'RPE 8',rpe:8,note:'Strict, no leg drive. Progress the load when 8 reps get easy.'},
+      {n:'Chest-supported DB row',t:'a',s:3,rp:'10–12',l:'RPE 8',rpe:8,note:'Elbows 45°, pause at the top.'},
+      {n:'Cable fly',t:'b',s:3,rp:'12–15',l:'RPE 9',rpe:9,note:'Deep stretch. The pec work the comp bench never does.'},
       {n:'Face pulls',t:'r',s:3,rp:'15–20',l:'Light',rpe:7,note:'Rear delt and scap.'},
-      {n:'Z-twist (Mansour)',t:'r',s:3,rp:'12–15',l:'Very light',rpe:6,note:'External rotation. Slow. Not a strength exercise.'},
-      {n:'Skullcrusher',t:'a',s:a,rp:'10–12',l:'RPE 8',rpe:8,note:'Mid-range tricep.'}
+      {n:'Z-twist',t:'r',s:3,rp:'12–15',l:'Very light',rpe:6,note:'External rotation. Slow. Not a strength exercise.'},
+      {n:'Tricep pushdown',t:'a',s:3,rp:'12–15',l:'RPE 8',rpe:8,note:'Lockout work.'}
     ],
     [
-      {n:'Competition deadlift',t:'c',s:4,rp:5,l:DLH[w]+'kg',rpe:r,note:'First lift of the day, fresh. Dead stop every rep — lose tension, regather, pull.'},
-      {n:'Romanian deadlift',t:'a',s:a,rp:'8–10',l:'RPE 8',rpe:8,note:'Full stretch, controlled.'},
-      {n:'Lat pulldown',t:'a',s:a,rp:'10–12',l:'RPE 8',rpe:8,note:'Lats hold the bar in on a heavy pull.'},
-      {n:'Barbell row',t:'a',s:a,rp:'8–10',l:'RPE 8',rpe:8,note:'Upper back thickness. Overhand, full retraction.'},
-      {n:'45° back extension',t:'a',s:3,rp:'12–15',l:'BW / plate',rpe:7,note:'Erectors.'},
-      {n:'Cable curl',t:'b',s:a,rp:'12–15',l:'RPE 9',rpe:9,note:'Constant tension. Squeeze at the top.'}
+      {n:'Deadlift — top single',t:'c',s:1,rp:1,l:DLS[w]+'kg',rpe:r,note:'First lift of the day, fresh. Dead stop. Calibrate off the deload test — if 150 felt heavy, run the whole column 15kg lighter.'},
+      {n:'↳ Backoff sets',t:'s',s:2,rp:3,l:DLB[w]+'kg',rpe:r-1.5,note:'Two sets only. Dead stop, full reset between reps. This is the cap that was missing last block.',bo:1},
+      {n:'Glute-ham raise',t:'a',s:3,rp:'6–10',l:'BW / assist',rpe:7.5,note:'3s eccentric. Hamstring without spinal load.'},
+      {n:'Lat pulldown',t:'a',s:3,rp:'10–12',l:'RPE 8',rpe:8,note:'Lats hold the bar in.'},
+      {n:'Romanian deadlift',t:'a',s:noRDL?0:3,rp:'8–10',l:'RPE 7',rpe:7,note:'Held out weeks 1–2 while the back settles. From week 3, moderate only.'},
+      {n:'45° back extension',t:'a',s:2,rp:'12–15',l:'BW',rpe:6.5,note:'Second light erector hit of the week.'},
+      {n:'Cable curl',t:'b',s:3,rp:'12–15',l:'RPE 9',rpe:9,note:'Constant tension.'}
     ],
     [
-      {n:'Competition squat — volume',t:'v',s:4,rp:8,l:SQV[w]+'kg',rpe:7,note:'Same groove, more reps. RPE 7 ceiling — builds tissue, does not test you.'},
-      {n:'Leg extension',t:'a',s:a,rp:'15–20',l:'RPE 9',rpe:9,note:'Higher reps than Monday. Take these to failure — quad volume drives leg size and they cost nothing systemically.'},
-      {n:'Leg curl',t:'a',s:a,rp:'12–15',l:'RPE 8–9',rpe:8.5,note:'Second hamstring hit.'},
-      {n:'Lateral raise',t:'b',s:a,rp:'15–20',l:'RPE 9',rpe:9,note:'Second delt hit.'},
-      {n:'Preacher / cable curl',t:'b',s:a,rp:'12',l:'RPE 9',rpe:9,note:'Third bicep session. Different angle to Monday.'},
+      {n:'Squat — volume',t:'v',s:4,rp:6,l:SQV[w]+'kg',rpe:7,note:'RPE 7 ceiling, hard. Same groove, more reps, no grinding. This is tissue work.'},
+      {n:'Leg extension',t:'a',s:3,rp:'12–15',l:'RPE 8',rpe:8,note:'Staying in — the kneecap sensation is most likely the kneeling at work, not this. Controlled, no slamming into lockout.'},
+      {n:'Leg curl',t:'a',s:3,rp:'12–15',l:'RPE 8–9',rpe:8.5,note:'Second hamstring hit.'},
+      {n:'Lateral raise',t:'b',s:3,rp:'15–20',l:'RPE 9',rpe:9,note:'Second delt hit.'},
+      {n:'Preacher / incline curl',t:'b',s:3,rp:'10–12',l:'RPE 9',rpe:9,note:'Third bicep session, different angle.'},
       {n:'Standing calf raise',t:'b',s:3,rp:'12–15',l:'RPE 9',rpe:9,note:'Full stretch, 1s pause at top.'}
     ],
     [
-      {n:'Competition bench — volume',t:'v',s:4,rp:8,l:BPV[w]+'kg',rpe:7,note:'The main drilling set of the week — 32 strict reps. 2s pause every rep, full setup every rep. RPE 7 ceiling. Flatten the arch if the lower back is tight from Thursday.'},
-      {n:'Deadlift — technique',t:'v',s:5,rp:3,l:DLT[w]+'kg',rpe:6,note:'RPE 6 CEILING — do not let this creep. Dead stop, full reset. Groove work, not a second heavy day.'},
-      {n:'Incline DB press',t:'a',s:a,rp:'10–12',l:'RPE 8–9',rpe:8.5,note:'Upper chest. Dumbbells low, full range.'},
-      {n:'Pec deck / DB fly',t:'b',s:a,rp:'12–15',l:'RPE 9',rpe:9,note:'Second chest stretch session. Slow eccentric, pause at stretch.'},
-      {n:'Rear delt fly',t:'b',s:a,rp:'15–20',l:'RPE 9',rpe:9,note:'Second rear delt hit.'},
-      {n:'Lateral raise',t:'b',s:3,rp:'15–20',l:'RPE 9',rpe:9,note:'Third delt hit.'},
-      {n:'Tricep pushdown',t:'a',s:a,rp:'12–15',l:'RPE 8',rpe:8,note:'Lockout work.'},
-      {n:'Hanging knee raise',t:'a',s:2,rp:'15',l:'BW',rpe:7,note:'Core flexion.'}
+      {n:'Bench — volume',t:'v',s:5,rp:5,l:BPV[w]+'kg',rpe:7,note:'The fixed-load drilling set. 140×5×5 got progressively better across five sessions last block — that worked, so it stays. 2s pause every rep.'},
+      {n:'Deadlift — technique',t:'v',s:4,rp:3,l:DLT[w]+'kg',rpe:6,note:'RPE 6 CEILING. Dead stop, full reset. Groove work only — do not let this creep into a second heavy day.'},
+      {n:'Incline DB press',t:'a',s:3,rp:'10–12',l:'RPE 8',rpe:8,note:'Upper chest, full range.'},
+      {n:'Pull-ups',t:'a',s:3,rp:'6–8',l:'BW / weighted',rpe:7.5,note:'Add weight when bodyweight gets easy.'},
+      {n:'Pec deck / DB fly',t:'b',s:3,rp:'12–15',l:'RPE 9',rpe:9,note:'Second chest stretch session.'},
+      {n:'Rear delt fly',t:'b',s:3,rp:'15–20',l:'RPE 9',rpe:9,note:'Second rear delt hit.'},
+      {n:'Hanging knee raise',t:'a',s:2,rp:'12–15',l:'BW',rpe:7,note:'Core flexion.'}
     ]
   ];
-  return S[d];
+  return S[d].filter(e=>e.s>0);
 }
 
 const WNOTES=[
-  'Week 1 — fresh start at 190 / 140 / 220. Bench opens light on purpose: strict form is the constraint, not load. Accessories stay at 4 sets all block — 18 sets per muscle group is where you went flat before, so we hold there rather than pushing past it.',
-  'Week 2 — 197.5 squat and a 225 pull. Bench creeps to 142.5, still well inside strict form.',
-  'Week 3 — squat 205, pull 230. Bench 145. Watch bar speed on squat and deadlift; that is the signal that matters.',
-  'Week 4 — last hard week. Deload follows regardless of how you feel. If you sail through this, the next block runs longer. If fatigue bites here again, four weeks is genuinely your number and we plan around it.'
+  'Week 1 — the singles should feel genuinely easy at RPE 7. Resist adding weight because they feel light; the ramp is the point. Backoffs at 175 / 135 / 185 will feel absurdly light after a block of 4×5 at 85% — that is the structure working, not a mistake.',
+  'Week 2 — small step on everything. Still comfortably inside yourself. Note whether the squat feels better at 225 than 205 did for fives last block; it should.',
+  'Week 3 — RDLs come back in, moderate. Singles are getting real now at RPE 8. Bench 175 is above anything you have done strictly — that is the acclimatisation this block exists for.',
+  'Week 4 — top of the ramp. This is the week that has broken the last three blocks, but with backoffs this light it may not. If it holds, the next block runs five or six weeks. If it bites again, four is genuinely your number and we stop testing it.'
 ];
 
 const NOTES=[
-  {t:'What we know so far',ic:'1',bg:'#0c1e3a',tc:'#8bbfff',items:[
-    '<strong>~18 sets per muscle group is the ceiling.</strong> Accessory energy dropped off at week 4 running 4 sets per exercise. This block holds at that number rather than pushing to 5.',
-    '<strong>Four hard weeks before fatigue shows.</strong> Same in a deficit (weeks 4–5 of Phase 1) and in a surplus (Block 2). Two independent readings pointing at the same place, which is why the deload is planned rather than waited for.',
-    '<strong>The erector cramp was sequencing, not volume.</strong> Heavy squats Monday leave the erectors fatigued; the bench arch then holds them contracted under load Tuesday. If it happens again, that is when we move a day.',
-    '<strong>Knees stay clean without leg press or pause squats.</strong> Keep it that way. Leg extensions are the quad isolation — controlled, not slamming terminal extension.',
-    '<strong>Bench is load-capped by strict form, not by strength.</strong> 170×5 is available with sloppy technique; form degrades past 150, so the whole block stays under it at 140 → 147.5. Every rep of every week is unambiguously strict. Do not creep this up — the ceiling moves when the pattern is automatic, not before.',
-    '<strong>The volume day is the real drilling tool.</strong> 4×8 on Saturday is 32 strict reps against 20 on Tuesday, at a load with no chance of degradation. Tuesday is the test of whether it is transferring.',
-    '<strong>Squat gets the longest runway this block.</strong> 190 → 210, bigger weekly jumps early and a smaller one into week 4.'
+  {t:'Why this structure',ic:'1',bg:'#0c1e3a',tc:'#8bbfff',items:[
+    '<strong>Block 3 ran volume reps at strength intensity.</strong> 4×5 at 85–87% does both jobs badly and accumulates fatigue from both. That is where the back went on the 205 squat session and why the deadlift was weak for a month.',
+    '<strong>Top single plus backoffs separates the two jobs.</strong> The single buys the heavy exposure. Because that is banked, the backoffs can be genuinely light — 80% of the single, roughly 70% of max — instead of near-maximal.',
+    '<strong>Singles suit your bench fault specifically.</strong> The bum lift happens on rep four of five when you are tired and the goal has become finishing the set. One fresh rep with full attention removes the conditions that produce it.',
+    '<strong>Loads start at or above where Block 3 finished.</strong> Block 2 ended at 210 squat and Block 3 opened at 190 — that gave back twenty kilos and spent a fortnight recovering ground. Not repeating that.'
   ]},
-  {t:'Deload signals',ic:'2',bg:'#291c03',tc:'#fbbf24',items:[
-    '<strong>Bar speed on the main lifts.</strong> Most reliable signal. Same load moving slower than last week at the same RPE means fatigue is winning.',
-    '<strong>Accessory energy dropping.</strong> This is what caught you in Block 2 — the main lifts still felt fine while the accessories went flat. Worth watching specifically.',
-    '<strong>Knee ache returning.</strong> You know what that means now. Do not train through it twice.',
-    '<strong>Sleep quality dropping or waking unrefreshed.</strong> Usually shows before performance does.',
-    '<strong>Two bad sessions is noise. Four is a pattern.</strong>'
+  {t:'The discipline sits in the backoffs',ic:'2',bg:'#0f2210',tc:'#7ed081',items:[
+    '<strong>End the set at the first rep that degrades, not the first you fail.</strong> A set of four that goes three strict and one ugly is three reps plus a rehearsal of the fault.',
+    '<strong>Film the backoffs, not the single.</strong> The single will take care of itself. You cannot feel your own bum leaving the bench.',
+    '<strong>Do not let the backoffs creep up.</strong> If they drift toward 85% this becomes Block 3 with extra steps. Light is the whole point.',
+    '<strong>5 min rest before the single, 3 min between backoffs.</strong> Rushing the heavy work to save time defeats it — cut an accessory instead.'
   ]},
-  {t:'Nutrition',ic:'3',bg:'#0f2210',tc:'#7ed081',items:[
-    '<strong>Surplus of roughly 250–300.</strong> Around 3,400–3,500 at 90kg with this training load — adjust up if you are heavier now.',
-    '<strong>Carbs 450–480g.</strong> About 5.2g/kg. Protein 190g, fat 90g (do not go below 1g/kg fat to fit more carbs in).',
-    '<strong>Target 0.25kg a week.</strong> Roughly 1kg a month. Faster than that as an advanced natural is mostly fat.',
-    '<strong>Pre-training carbs low fibre, low fat.</strong> White rice, white potato, bagel. Save oats and wholegrain for morning and evening.',
-    '<strong>If the scale has not moved in two weeks, add 150.</strong> Not more than that at once.'
+  {t:'Back and deadlift',ic:'3',bg:'#291c03',tc:'#fbbf24',items:[
+    '<strong>Deadlift capped at two backoff sets.</strong> Last block ran four sets of five at up to 87%. That is more heavy pulling than almost any programme prescribes and it is why the lift went weak.',
+    '<strong>RDLs held out for weeks 1–2,</strong> back in moderate from week 3.',
+    '<strong>Light back extensions twice a week, both weeks, all block.</strong> Your erectors have only ever been loaded near-maximally with nothing underneath. Sub-maximal supporting volume is the fix, not avoidance.',
+    '<strong>Calibrate the deadlift column off the deload test.</strong> If 150 for triples felt normal, run it as written. If it felt heavy, drop the whole column 15kg and build from there.',
+    '<strong>Thursday is always the first lift of the day.</strong> Nothing before it.'
   ]},
-  {t:'Deadlift',ic:'4',bg:'#291c03',tc:'#fbbf24',items:[
-    '<strong>Two sessions a week.</strong> Thursday heavy, Saturday light technique work.',
-    '<strong>Saturday has a hard RPE 6 ceiling.</strong> If it creeps up it becomes a second heavy day, which is how you end up overreached.',
-    '<strong>Dead stop on every rep, both sessions.</strong> Lose tension, regather, pull. Every rep a fresh floor break.',
-    '<strong>Thursday is always first lift of the day.</strong> Nothing before it.',
-    '<strong>Film a set every couple of weeks.</strong> Technique consistency is a goal of this phase and you cannot audit your own bar path from under it.'
+  {t:'Knees',ic:'4',bg:'#081e18',tc:'#4ecfa0',items:[
+    '<strong>Most likely cause is the kneeling at work, not the training.</strong> It is the one thing that is new, the symptoms do not track your sessions, and squats are strong and pain-free.',
+    '<strong>Leg extensions stay in.</strong> Pulling them would change two variables at once and teach you nothing.',
+    '<strong>The change is positional: 90° kneeling, no sitting back on heels, deliberate standing and swapping knees.</strong> Flexion angle matters more than the pads, and your pads are already good.',
+    '<strong>Give it two to three weeks and keep a rough weekly note.</strong> Very mild and constant is hard to judge from memory a fortnight later.',
+    '<strong>If it is unchanged after a month of different kneeling,</strong> it was not the kneeling and we look at squat tempo and depth instead.'
   ]},
-  {t:'Accessories',ic:'5',bg:'#1a1030',tc:'#c084fc',items:[
-    '<strong>Biceps 3×, laterals 3×, chest flies 2×, rear delts 2×, calves 1×.</strong> Held at 4 sets all block.',
-    '<strong>Take the physique work to failure.</strong> RPE 9 on curls, laterals and flies costs nothing systemically. Opposite of the barbell work.',
-    '<strong>The flies are chest hypertrophy, not bench work.</strong> Comp bench is arched and tucked to move weight efficiently — it never loads the pec stretched. That is what the flies are for.',
-    '<strong>Overhead press is the one to progress.</strong> Treat it like a main lift. Machine only as a substitute when short on time.',
-    '<strong>SBD is always the priority.</strong> If a session runs long, cut accessories from the bottom up.'
+  {t:'Nutrition',ic:'5',bg:'#1a1030',tc:'#c084fc',items:[
+    '<strong>You are at or past the 93kg target.</strong> The remaining job is composition, not weight.',
+    '<strong>Small surplus at most — 150–200 above maintenance,</strong> targeting 0.15–0.2kg a week. The 0.52/week you ran Oct–Dec was double the plan.',
+    '<strong>Track it for a fortnight.</strong> The surplus was meant to be 250–300 and the rate says it was nearer 600. Adjust off a real number, not a notional one.',
+    '<strong>Weigh daily, judge on the 7-day average.</strong> Single readings after a big day run a kilo or more high.',
+    '<strong>Protein 190–200g, carbs around training.</strong> Pre-session carbs low fibre and low fat.'
   ]},
-  {t:'After Block 2',ic:'→',bg:'#202024',tc:'#8888a0',items:[
-    '<strong>Deload after week 4,</strong> same structure as this week.',
-    '<strong>Then Block 4,</strong> loads carrying forward from week 4. Length depends on how week 4 goes — 5 or 6 weeks if it felt comfortable, 4 again if fatigue bit.',
-    '<strong>Mass phase runs to roughly 93kg</strong> at about 1kg a month.',
-    '<strong>Test when it is worth testing.</strong> Fed, fresh, after a genuine peaking block — not at the end of a hard block and not after a cut.'
+  {t:'After this block',ic:'→',bg:'#202024',tc:'#8888a0',items:[
+    '<strong>Deload after week 4,</strong> then Block 5 with loads carrying forward from week 4 — not reset below it.',
+    '<strong>Week 4 is the test of the whole structure.</strong> Three blocks running, that is where fatigue has caught you. If lighter backoffs change that, blocks get longer from here.',
+    '<strong>Do not test maxes at the end of a hard block.</strong> Fed, fresh, after a proper peak — not a mock meet at the end of a cut.'
   ]}
 ];
 
 let selW=0,selD=0,view=0;
-try{const s=JSON.parse(localStorage.getItem('b3_v1'));if(s){if(s.w>=0&&s.w<5)selW=s.w;if(s.d>=0&&s.d<5)selD=s.d;if(s.v>=0&&s.v<2)view=s.v}}catch(e){}
-function save(){try{localStorage.setItem('b3_v1',JSON.stringify({w:selW,d:selD,v:view}))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem('b4_v1'));if(s){if(s.w>=0&&s.w<5)selW=s.w;if(s.d>=0&&s.d<5)selD=s.d;if(s.v>=0&&s.v<2)view=s.v}}catch(e){}
+function save(){try{localStorage.setItem('b4_v1',JSON.stringify({w:selW,d:selD,v:view}))}catch(e){}}
 
 function setView(v){
   view=v;save();
@@ -317,52 +320,49 @@ function setView(v){
 function renderWeeks(){
   document.getElementById('weeks').innerHTML=WEEKS.map((w,i)=>
     `<div class="wcard${i===selW?' sel':''}${w.t!=='w'?' dl':''}" onclick="sw(${i})">
-      <div class="wn">${w.lbl}</div>
-      <div class="wt">${w.n}</div>
-      <div class="wr">${w.t==='w'?ASETS[w.i]+' sets acc':w.sub}</div>
+      <div class="wn">${w.t==='w'?'Week':'Deload'}</div>
+      <div class="wt">${w.t==='w'?(w.i+1):'End'}</div>
+      <div class="wr">${w.t==='w'?('RPE '+RPE[w.i]):'RPE 5'}</div>
     </div>`).join('');
-  const w=WEEKS[selW];
-  document.getElementById('setcount').textContent=w.t==='w'?SETCOUNT[w.i]:'—';
 }
 
-function deloadHTML(planned){
+function deloadHTML(){
   return `<div class="dlcard">
     <div class="dltitle">Planned deload — after week 4</div>
-    <div class="dlsub">Three days, roughly 65% of the week 4 top sets. Everything should feel easy. You are offloading volume fatigue, not recovering from a deficit — light touch.</div>
+    <div class="dlsub">Three days, roughly 60% of the week 4 singles. Everything should feel easy.</div>
     <table class="dltbl">
       <thead><tr><th>Day</th><th>Lift</th><th>Load</th><th>Sets</th></tr></thead>
       <tbody>
         <tr><td>Mon</td><td>Squat</td><td class="ld">140kg</td><td>3 × 4</td></tr>
-        <tr><td>Wed</td><td>Bench</td><td class="ld">100kg</td><td>3 × 4</td></tr>
-        <tr><td>Fri</td><td>Deadlift</td><td class="ld">180kg</td><td>2 × 4</td></tr>
+        <tr><td>Wed</td><td>Bench</td><td class="ld">120kg</td><td>3 × 4</td></tr>
+        <tr><td>Fri</td><td>Deadlift</td><td class="ld">150kg</td><td>3 × 3</td></tr>
       </tbody>
     </table>
     <ul class="dllist">
-      <li><strong>RPE 5–6 ceiling.</strong> Nothing should feel like work.</li>
-      <li><strong>Accessories: 2 sets each, one per movement pattern.</strong> Mon leg extension + leg curl · Wed chest-supported row + incline DB press · Fri lat pulldown + back extension.</li>
-      <li><strong>Cut entirely:</strong> curls, laterals, flies, rear delts, calves, skullcrushers, pushdowns, overhead press.</li>
-      <li><strong>Keep eating in the surplus.</strong> Calories stay where they are — the surplus is doing the recovery work.</li>
-      <li><strong>Then Block 4.</strong> Loads carry forward from week 4. Length depends on how week 4 felt — 5 or 6 weeks if it was comfortable, 4 again if fatigue bit.</li>
+      <li><strong>RPE 5 ceiling.</strong> Nothing should feel like work.</li>
+      <li><strong>Accessories: 2 sets each, one per pattern.</strong> Rows, lat pulldown, leg curl, back extension.</li>
+      <li><strong>Cut entirely:</strong> curls, laterals, flies, rear delts, calves, pushdowns, overhead press.</li>
+      <li><strong>Keep eating at maintenance.</strong> Do not drop calories because volume is down.</li>
+      <li><strong>Then Block 5,</strong> loads carrying forward from week 4.</li>
     </ul>
   </div>`;
 }
 
 function renderMain(){
-  const w=WEEKS[selW];
-  const el=document.getElementById('main');
-  if(w.t!=='w'){el.innerHTML=deloadHTML(w.t==='dl2');return}
+  const w=WEEKS[selW],el=document.getElementById('main');
+  if(w.t!=='w'){el.innerHTML=deloadHTML();return}
   const i=w.i,d=DAYS[selD],s=sess(i,selD);
   let h=`<div class="pnote${i===3?' warn':''}">${WNOTES[i]}</div>`;
   h+=`<div class="dtabs">${DAYS.map((x,j)=>`<button class="dtab${j===selD?' act':''}" onclick="sd(${j})">${x.n}</button>`).join('')}</div>`;
-  h+=`<div class="scard"><div class="shead"><div class="sic" style="background:${d.bg};color:${d.tc}">${d.ic}</div><div><div class="sname">${d.n}</div><div class="ssub">${d.name} · week ${i+1}</div></div></div>`;
-  const tcl={c:'tc',v:'tv',a:'ta',b:'tb',r:'tr'};
-  const tlb={c:'Comp',v:'Main',a:'Accessory',b:'Physique',r:'Cuff'};
+  h+=`<div class="scard"><div class="shead"><div class="sic" style="background:${d.bg};color:${d.tc}">${d.ic}</div><div><div class="sname">${d.n}</div><div class="ssub">${d.name} · week ${i+1} · RPE ${RPE[i]}</div></div></div>`;
+  const tcl={c:'tc',v:'tv',a:'ta',b:'tb',r:'tr',s:'ts'};
+  const tlb={c:'Top single',v:'Main',a:'Accessory',b:'Physique',r:'Cuff',s:'Backoff'};
   s.forEach(e=>{
-    h+=`<div class="exrow"><div class="extop"><div class="exname">${e.n}</div><div class="extags"><span class="tag ${tcl[e.t]}">${tlb[e.t]}</span><span class="rp ${rc(e.rpe)}">${e.rpe}</span></div></div>
+    h+=`<div class="exrow${e.bo?' bo':''}"><div class="extop"><div class="exname${e.bo?' dim':''}">${e.n}</div><div class="extags"><span class="tag ${tcl[e.t]}">${tlb[e.t]}</span><span class="rp ${rc(e.rpe)}">${e.rpe}</span></div></div>
       <div class="exdet">
         <div class="exd"><div class="exdl">Sets</div><div class="exdv">${e.s}</div></div>
         <div class="exd"><div class="exdl">Reps</div><div class="exdv">${e.rp}</div></div>
-        <div class="exd"><div class="exdl">Load</div><div class="exdv${e.t==='c'||e.t==='v'?' big':''}">${e.l}</div></div>
+        <div class="exd"><div class="exdl">Load</div><div class="exdv${['c','v','s'].includes(e.t)?' big':''}">${e.l}</div></div>
       </div>
       <div class="exnote">${e.note}</div></div>`;
   });
